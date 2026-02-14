@@ -38,7 +38,7 @@ export default function PublishPage() {
           <Link href="/" className="flex-shrink-0" aria-label="返回">
             <ArrowLeft className="size-5 text-gray-600" aria-hidden="true" />
           </Link>
-          <h1 className="text-lg font-semibold">发布任务</h1>
+          <h1 className="text-lg font-semibold">发起求助</h1>
         </div>
       </header>
 
@@ -103,13 +103,13 @@ export default function PublishPage() {
             aria-label="任务描述"
           />
           <p className="text-xs text-gray-400 mt-2 text-pretty">
-            描述越清晰，接单者提交的内容越准确
+            描述越清晰，路人越容易帮到你
           </p>
         </section>
 
         {/* Reward */}
         <section>
-          <label className="text-sm font-medium text-gray-500 mb-2.5 block">悬赏积分</label>
+          <label className="text-sm font-medium text-gray-500 mb-2.5 block">感谢金</label>
           <div className="flex gap-2 mb-3">
             {rewardPresets.map((preset) => (
               <button
@@ -129,7 +129,7 @@ export default function PublishPage() {
           </div>
           <div className="flex items-center gap-2 text-xs text-gray-400">
             <Info className="size-3.5" aria-hidden="true" />
-            <span>积分越多，任务被接单的速度越快</span>
+            <span>作为对帮助者的一份心意</span>
           </div>
         </section>
 
@@ -162,7 +162,7 @@ export default function PublishPage() {
         style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)" }}
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm text-gray-500">预计花费</span>
+          <span className="text-sm text-gray-500">感谢金</span>
           <span className="text-xl font-bold tabular-nums text-orange-500">{reward} <span className="text-sm font-medium text-gray-400">积分</span></span>
         </div>
         <Button
@@ -170,7 +170,7 @@ export default function PublishPage() {
           className="w-full"
           disabled={!description.trim()}
         >
-          确认发布
+          发布求助
         </Button>
       </div>
     </div>

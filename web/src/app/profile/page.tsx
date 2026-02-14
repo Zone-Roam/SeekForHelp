@@ -1,16 +1,16 @@
 "use client";
 
-import { FileText, Shield, HelpCircle, Settings, ChevronRight, Star, Award } from "lucide-react";
+import { FileText, Shield, HelpCircle, Settings, ChevronRight, Heart, HandHeart, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
-import { cn } from "@/lib/utils";
+import { ThankYouNote } from "@/types";
 
 const menuSections = [
   {
     title: "我的服务",
     items: [
-      { icon: FileText, label: "我的发布", desc: "查看已发布的任务", href: "/my-tasks" },
-      { icon: Award, label: "接单记录", desc: "查看已完成的任务", href: "/my-orders" },
+      { icon: FileText, label: "我的求助", desc: "查看已发布的求助", href: "/my-tasks" },
+      { icon: HandHeart, label: "帮助记录", desc: "查看帮过的忙", href: "/my-orders" },
     ],
   },
   {
@@ -28,13 +28,40 @@ const menuSections = [
   },
 ];
 
+const mockThankYouNotes: ThankYouNote[] = [
+  {
+    id: "1",
+    fromNickname: "小王",
+    content: "太感谢了！你的照片帮了大忙！",
+    taskTitle: "三里屯排队情况",
+    createdAt: new Date(Date.now() - 2 * 3600 * 1000),
+  },
+  {
+    id: "2",
+    fromNickname: "阿杰",
+    content: "信息很及时，谢谢！",
+    taskTitle: "朝阳大悦城营业状况",
+    createdAt: new Date(Date.now() - 24 * 3600 * 1000),
+  },
+  {
+    id: "3",
+    fromNickname: "老李",
+    content: "帮了大忙，非常感谢你的耐心！",
+    taskTitle: "朝阳医院排队人数",
+    createdAt: new Date(Date.now() - 3 * 24 * 3600 * 1000),
+  },
+];
+
 export default function ProfilePage() {
   const user = {
     nickname: "小明同学",
-    completedTasks: 23,
-    rating: 4.8,
-    level: "信赖达人",
+    timesHelped: 23,
+    timesChosenAsBest: 15,
+    thankYouNotes: 12,
+    joinedAt: new Date(Date.now() - 90 * 24 * 3600 * 1000),
   };
+
+  const monthsSinceJoined = Math.max(1, Math.floor((Date.now() - user.joinedAt.getTime()) / (30 * 24 * 3600 * 1000)));
 
   return (
     <AppShell>
@@ -54,34 +81,58 @@ export default function ProfilePage() {
             </div>
             <div className="flex-1">
               <h2 className="text-lg font-semibold text-gray-900">{user.nickname}</h2>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-medium">
-                  {user.level}
-                </span>
-                <span className="flex items-center gap-1 text-xs text-gray-400">
-                  <Star className="size-3 text-amber-400 fill-amber-400" aria-hidden="true" />
-                  {user.rating}
-                </span>
-              </div>
+              <p className="text-sm text-gray-400 mt-0.5">
+                热心邻居 · 加入 {monthsSinceJoined} 个月
+              </p>
             </div>
           </div>
 
-          {/* Stats row */}
+          {/* Stats row — gratitude-based */}
           <div className="grid grid-cols-3 gap-4 mt-5 pt-5 border-t border-gray-100">
             <div className="text-center">
-              <p className="text-xl font-bold tabular-nums text-gray-900">{user.completedTasks}</p>
-              <p className="text-xs text-gray-400 mt-0.5">完成任务</p>
+              <p className="text-xl font-bold tabular-nums text-gray-900">{user.timesHelped}</p>
+              <p className="text-xs text-gray-400 mt-0.5">帮助过</p>
             </div>
             <div className="text-center">
-              <p className="text-xl font-bold tabular-nums text-gray-900">98%</p>
-              <p className="text-xs text-gray-400 mt-0.5">好评率</p>
+              <p className="text-xl font-bold tabular-nums text-gray-900">{user.timesChosenAsBest}</p>
+              <p className="text-xs text-gray-400 mt-0.5">被选为最佳</p>
             </div>
             <div className="text-center">
-              <p className="text-xl font-bold tabular-nums text-gray-900">7</p>
-              <p className="text-xs text-gray-400 mt-0.5">连续活跃</p>
+              <p className="text-xl font-bold tabular-nums text-gray-900">{user.thankYouNotes}</p>
+              <p className="text-xs text-gray-400 mt-0.5">收到感谢</p>
             </div>
           </div>
         </section>
+
+        {/* Thank-you notes */}
+        {mockThankYouNotes.length > 0 && (
+          <section>
+            <div className="flex items-center gap-1.5 mb-3 px-1">
+              <Heart className="size-4 text-orange-500" aria-hidden="true" />
+              <h3 className="text-sm font-medium text-gray-700">最近收到的感谢</h3>
+            </div>
+            <div className="space-y-2.5">
+              {mockThankYouNotes.map((note) => (
+                <div
+                  key={note.id}
+                  className="bg-white rounded-2xl ring-1 ring-black/[0.04] shadow-sm p-4"
+                >
+                  <div className="flex items-start gap-3">
+                    <MessageCircle className="size-4 text-orange-400 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[15px] text-gray-700 leading-relaxed">
+                        &ldquo;{note.content}&rdquo;
+                      </p>
+                      <p className="text-xs text-gray-400 mt-1.5">
+                        —— {note.fromNickname} · {note.taskTitle}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Menu sections */}
         {menuSections.map((section) => (
@@ -112,7 +163,7 @@ export default function ProfilePage() {
         ))}
 
         {/* Version */}
-        <p className="text-center text-xs text-gray-300 pb-4">SeekForHelp v0.1.0</p>
+        <p className="text-center text-xs text-gray-300 pb-4">街探 v0.2.0</p>
       </main>
     </AppShell>
   );

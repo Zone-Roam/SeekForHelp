@@ -50,11 +50,11 @@ const mockTasks: Task[] = [
   },
 ];
 
-const filters = ["距离优先", "赏金优先", "最新发布"];
+const filters = ["离我最近", "最新求助", "回应最少"];
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
-  const [activeFilter, setActiveFilter] = useState("距离优先");
+  const [activeFilter, setActiveFilter] = useState("离我最近");
 
   const handleAcceptTask = (taskId: string) => {
     setTasks((prev) =>
@@ -69,7 +69,7 @@ export default function TasksPage() {
       <header className="sticky top-0 z-header bg-background">
         <div className="px-5 pt-6 pb-3">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold text-gray-900 text-balance">发现任务</h1>
+            <h1 className="text-2xl font-bold text-gray-900 text-balance">附近求助</h1>
             <Button variant="ghost" size="icon" aria-label="筛选">
               <SlidersHorizontal className="size-5" aria-hidden="true" />
             </Button>
@@ -81,7 +81,7 @@ export default function TasksPage() {
               type="search"
               placeholder="搜索关键词或地址..."
               className="pl-11"
-              aria-label="搜索任务"
+              aria-label="搜索求助"
             />
           </div>
         </div>
@@ -102,13 +102,13 @@ export default function TasksPage() {
       </header>
 
       <main className="px-5 space-y-3 pb-4">
-        <p className="text-xs text-gray-400">找到 {tasks.length} 个附近任务</p>
+        <p className="text-xs text-gray-400">找到 {tasks.length} 个附近求助</p>
         {tasks.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <div className="size-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
               <Search className="size-7 text-gray-300" aria-hidden="true" />
             </div>
-            <p className="text-gray-400 mb-4 text-pretty">没有找到相关任务</p>
+            <p className="text-gray-400 mb-4 text-pretty">没有找到相关求助</p>
             <Button variant="secondary" size="sm">刷新试试</Button>
           </div>
         ) : (

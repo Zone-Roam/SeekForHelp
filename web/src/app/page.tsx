@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Search, MapPin, ChevronDown, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { Search, MapPin, ChevronDown, Clock, ArrowRight, Heart } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { TaskCard } from "@/components/task-card";
 import { Input } from "@/components/ui/input";
@@ -115,8 +115,8 @@ export default function HomePage() {
   const myActiveTask = tasks.find((t) => t.status === "accepted");
   const pendingTasks = tasks.filter((t) => t.status === "pending");
 
-  // Sort by reward desc for "urgent/hot" section — top 2 highest reward
-  const hotTasks = [...pendingTasks].sort((a, b) => b.reward - a.reward).slice(0, 2);
+  // Sort by distance for "nearby help" section — closest 2
+  const hotTasks = [...pendingTasks].sort((a, b) => (a.distance ?? 9999) - (b.distance ?? 9999)).slice(0, 2);
   const hotTaskIds = new Set(hotTasks.map((t) => t.id));
   const regularTasks = pendingTasks.filter((t) => !hotTaskIds.has(t.id));
 
@@ -141,7 +141,7 @@ export default function HomePage() {
           {getGreeting()}，小明
         </h1>
         <p className="text-sm text-gray-400 mb-5 text-pretty">
-          附近有 {pendingTasks.length} 个任务等着你
+          看看附近有没有能帮上忙的
         </p>
 
         {/* Search */}
@@ -149,9 +149,9 @@ export default function HomePage() {
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-gray-300" aria-hidden="true" />
           <Input
             type="search"
-            placeholder="搜索任务或地址..."
+            placeholder="搜索求助或地址..."
             className="pl-11 bg-gray-50 ring-0 focus-visible:ring-2"
-            aria-label="搜索任务"
+            aria-label="搜索求助"
           />
         </div>
       </header>
@@ -180,8 +180,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="text-right flex-shrink-0">
-                  <span className="text-lg font-bold tabular-nums text-orange-500">{myActiveTask.reward}</span>
-                  <span className="text-[10px] text-gray-400 ml-0.5">积分</span>
+                  <span className="text-sm text-gray-500">感谢金 {myActiveTask.reward} 积分</span>
                 </div>
               </div>
             </div>
@@ -192,8 +191,8 @@ export default function HomePage() {
         {hotTasks.length > 0 && (
           <section className="mb-5">
             <div className="flex items-center gap-1.5 mb-3">
-              <Sparkles className="size-4 text-orange-500" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-gray-900">高赏金任务</h2>
+              <Heart className="size-4 text-orange-500" aria-hidden="true" />
+              <h2 className="text-base font-semibold text-gray-900">附近的求助</h2>
             </div>
             <div className="flex gap-3 overflow-x-auto pb-1 -mx-5 px-5">
               {hotTasks.map((task) => {
@@ -209,12 +208,11 @@ export default function HomePage() {
                     aria-label={`接受任务：${task.title}`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-orange-500 bg-orange-50 px-2 py-0.5 rounded-full">
-                        <Sparkles className="size-3" aria-hidden="true" />
-                        高赏金
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 bg-gray-50 px-2 py-0.5 rounded-full">
+                        刚刚发布
                       </span>
                       <span className="text-xs text-gray-400">
-                        {mounted ? `剩 ${remainingMin}min` : "加载中..."}
+                        {mounted ? `还有 ${remainingMin}分钟` : ""}
                       </span>
                     </div>
                     <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 mb-3 leading-snug">
@@ -225,9 +223,8 @@ export default function HomePage() {
                         <MapPin className="size-3" aria-hidden="true" />
                         {task.distance ? `${task.distance}m` : task.location.name}
                       </span>
-                      <span className="text-lg font-bold tabular-nums text-orange-500">
-                        {task.reward}
-                        <span className="text-[10px] text-gray-400 ml-0.5 font-normal">积分</span>
+                      <span className="text-sm text-gray-500">
+                        感谢金 {task.reward} 积分
                       </span>
                     </div>
                   </button>
@@ -239,8 +236,8 @@ export default function HomePage() {
 
         {/* Filter chips */}
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-base font-semibold text-gray-900">附近任务</h2>
-          <span className="text-xs text-gray-400">{pendingTasks.length} 个可接</span>
+          <h2 className="text-base font-semibold text-gray-900">更多求助</h2>
+          <span className="text-xs text-gray-400">{pendingTasks.length} 个等待回应</span>
         </div>
         <div className="flex gap-2 mb-4 overflow-x-auto">
           {filters.map((filter) => (
@@ -263,7 +260,7 @@ export default function HomePage() {
               <div className="size-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
                 <Search className="size-7 text-gray-300" aria-hidden="true" />
               </div>
-              <p className="text-gray-400 mb-4 text-pretty">附近暂无可用任务</p>
+              <p className="text-gray-400 mb-4 text-pretty">附近暂时没有人求助</p>
               <Button variant="secondary" size="sm">切换位置</Button>
             </div>
           ) : (

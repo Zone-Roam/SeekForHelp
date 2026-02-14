@@ -1,16 +1,16 @@
 "use client";
 
-import { ArrowUpRight, ArrowDownLeft, TrendingUp, Coins, Clock, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Heart, Coins, Clock, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const mockTransactions = [
-  { id: "1", type: "reward" as const, title: "拍摄三里屯排队情况", amount: 50, time: "今天 14:23" },
-  { id: "2", type: "expense" as const, title: "发布任务：地铁人流", amount: -30, time: "今天 12:05" },
-  { id: "3", type: "reward" as const, title: "商场营业状态调查", amount: 80, time: "昨天 18:40" },
-  { id: "4", type: "reward" as const, title: "确认医院排队人数", amount: 60, time: "昨天 15:22" },
-  { id: "5", type: "expense" as const, title: "发布任务：停车场", amount: -40, time: "2天前" },
+  { id: "1", type: "reward" as const, title: "帮助了小王 · 三里屯排队", amount: 50, time: "今天 14:23" },
+  { id: "2", type: "expense" as const, title: "求助 · 地铁人流情况", amount: -30, time: "今天 12:05" },
+  { id: "3", type: "reward" as const, title: "帮助了阿杰 · 商场营业状态", amount: 80, time: "昨天 18:40" },
+  { id: "4", type: "reward" as const, title: "帮助了老李 · 医院排队人数", amount: 60, time: "昨天 15:22" },
+  { id: "5", type: "expense" as const, title: "求助 · 停车场情况", amount: -40, time: "2天前" },
 ];
 
 export default function WalletPage() {
@@ -38,8 +38,8 @@ export default function WalletPage() {
               <span className="text-lg font-medium text-white/70">积分</span>
             </div>
             <div className="flex items-center gap-1.5 text-sm text-white/60">
-              <TrendingUp className="size-3.5" aria-hidden="true" />
-              <span>本周 +230 积分</span>
+              <Heart className="size-3.5" aria-hidden="true" />
+              <span>本周帮助了 3 个人</span>
             </div>
           </div>
         </section>

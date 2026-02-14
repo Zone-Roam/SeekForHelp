@@ -45,11 +45,8 @@ export function TaskCard({ task, onAccept }: TaskCardProps) {
 
   // Calculate remaining time percentage for urgency indicator
   const now = mounted ? Date.now() : task.createdAt.getTime();
-  const total = task.expiresAt.getTime() - task.createdAt.getTime();
   const remaining = Math.max(0, task.expiresAt.getTime() - now);
-  const remainingPct = Math.min(100, (remaining / total) * 100);
   const remainingMin = Math.ceil(remaining / 60000);
-  const isUrgent = remainingPct < 40;
 
   // Deterministic avatar based on publisherId
   const avatarIdx = parseInt(task.publisherId.replace(/\D/g, ""), 10) % 5;
@@ -74,7 +71,7 @@ export function TaskCard({ task, onAccept }: TaskCardProps) {
           <div className={cn("size-6 rounded-full flex items-center justify-center text-white text-[10px] font-bold", avatarColors[avatarIdx])}>
             {avatarNames[avatarIdx].charAt(0)}
           </div>
-          <span className="text-xs text-gray-400">{avatarNames[avatarIdx]}发布</span>
+          <span className="text-xs text-gray-400">{avatarNames[avatarIdx]} 想了解</span>
           <div className="flex-1" />
           <span className={cn("inline-flex items-center gap-1 text-xs font-medium", config.color)}>
             <Icon className="size-3" aria-hidden="true" />
@@ -108,34 +105,19 @@ export function TaskCard({ task, onAccept }: TaskCardProps) {
             </div>
             <div className="flex items-center gap-1 text-xs">
               <Timer className="size-3 text-gray-400" aria-hidden="true" />
-              {isUrgent ? (
-                <span className="text-red-500 font-medium">剩余 {remainingMin} 分钟</span>
-              ) : (
-                <span className="text-gray-400">{task.duration}分钟内完成</span>
-              )}
+              <span className="text-gray-400">
+                {remainingMin > 0 ? `还有 ${remainingMin} 分钟` : `${task.duration}分钟内完成`}
+              </span>
             </div>
           </div>
 
           <div className="text-right">
-            <span className="text-xl font-bold tabular-nums text-orange-500">
-              {task.reward}
+            <span className="text-sm text-gray-500">
+              感谢金 {task.reward} 积分
             </span>
-            <span className="text-[10px] text-gray-400 ml-0.5">积分</span>
           </div>
         </div>
 
-        {/* Urgency progress bar */}
-        {canAccept && (
-          <div className="mt-3 h-1 bg-gray-100 rounded-full overflow-hidden">
-            <div
-              className={cn(
-                "h-full rounded-full",
-                isUrgent ? "bg-red-400" : "bg-emerald-400"
-              )}
-              style={{ width: `${remainingPct}%` }}
-            />
-          </div>
-        )}
       </div>
     </button>
   );

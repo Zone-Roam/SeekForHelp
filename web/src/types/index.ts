@@ -23,8 +23,18 @@ export interface User {
   nickname: string;
   avatar?: string;
   balance: number;
-  completedTasks: number;
-  rating: number;
+  timesHelped: number;
+  timesChosenAsBest: number;
+  thankYouNotes: number;
+  joinedAt: Date;
+}
+
+export interface ThankYouNote {
+  id: string;
+  fromNickname: string;
+  content: string;
+  taskTitle: string;
+  createdAt: Date;
 }
 
 export interface Transaction {

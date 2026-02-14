@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", icon: Home, label: "首页" },
-  { href: "/tasks", icon: Compass, label: "发现" },
-  { href: "/publish", icon: Plus, label: "发布", isCenter: true },
+  { href: "/tasks", icon: Compass, label: "附近" },
+  { href: "/publish", icon: Plus, label: "求助", isCenter: true },
   { href: "/wallet", icon: Wallet, label: "钱包" },
   { href: "/profile", icon: User, label: "我的" },
 ];
