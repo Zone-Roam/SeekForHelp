@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 20 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 15% 15%;
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 15% 94%;
+    --secondary-foreground: 20 15% 25%;
+    --muted: 30 10% 93%;
+    --muted-foreground: 20 8% 50%;
+    --accent: 30 15% 94%;
+    --accent-foreground: 20 15% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 10% 90%;
+    --input: 30 10% 88%;
+    --ring: 24 95% 53%;
+    --radius: 0.875rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+}
+
+/* Mobile shell — desktop shows a phone-like frame */
+.mobile-container {
+  @apply w-full max-w-[430px] mx-auto min-h-dvh bg-background relative;
+}
+
+@media (min-width: 768px) {
+  body {
+    @apply bg-stone-200;
+  }
+  .mobile-container {
+    @apply shadow-2xl rounded-3xl overflow-hidden mt-8 mb-8;
+    min-height: calc(100dvh - 4rem);
+  }
+}
+
+/* Fixed z-index scale */
+.z-nav { z-index: 10; }
+.z-header { z-index: 20; }
+.z-modal { z-index: 50; }
+.z-toast { z-index: 100; }
