@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, MapPin, ChevronDown, Clock, ArrowRight, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { TaskCard } from "@/components/task-card";
@@ -97,6 +97,12 @@ export default function HomePage() {
   const [location] = useState("朝阳区·三里屯");
   const [tasks, setTasks] = useState<Task[]>(mockTasks);
   const [activeFilter, setActiveFilter] = useState("全部");
+  const [mounted, setMounted] = useState(false);
+
+  // Prevent hydration mismatch for time-based calculations
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleAcceptTask = (taskId: string) => {
     setTasks((prev) =>
@@ -191,9 +197,9 @@ export default function HomePage() {
             </div>
             <div className="flex gap-3 overflow-x-auto pb-1 -mx-5 px-5">
               {hotTasks.map((task) => {
-                const remainingMin = Math.ceil(
-                  Math.max(0, task.expiresAt.getTime() - Date.now()) / 60000
-                );
+                const remainingMin = mounted
+                  ? Math.ceil(Math.max(0, task.expiresAt.getTime() - Date.now()) / 60000)
+                  : 0;
                 return (
                   <button
                     key={task.id}
@@ -207,7 +213,9 @@ export default function HomePage() {
                         <Sparkles className="size-3" aria-hidden="true" />
                         高赏金
                       </span>
-                      <span className="text-xs text-gray-400">剩 {remainingMin}min</span>
+                      <span className="text-xs text-gray-400">
+                        {mounted ? `剩 ${remainingMin}min` : "加载中..."}
+                      </span>
                     </div>
                     <h3 className="text-sm font-semibold text-gray-900 line-clamp-2 mb-3 leading-snug">
                       {task.title}

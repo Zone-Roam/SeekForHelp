@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowLeft, ArrowUpRight, ArrowDownLeft, TrendingUp, Coins, Clock, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, ArrowDownLeft, TrendingUp, Coins, Clock, ChevronRight } from "lucide-react";
+import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,13 +17,10 @@ export default function WalletPage() {
   const balance = 1250;
 
   return (
-    <div className="mobile-container min-h-dvh bg-background">
+    <AppShell>
       {/* Header */}
       <header className="sticky top-0 z-header bg-white/80 backdrop-blur-lg border-b border-black/[0.04]">
-        <div className="flex items-center gap-3 px-5 h-14">
-          <Link href="/" className="flex-shrink-0" aria-label="返回">
-            <ArrowLeft className="size-5 text-gray-600" aria-hidden="true" />
-          </Link>
+        <div className="px-5 h-14 flex items-center">
           <h1 className="text-lg font-semibold">我的钱包</h1>
         </div>
       </header>
@@ -106,6 +103,6 @@ export default function WalletPage() {
           </div>
         </section>
       </main>
-    </div>
+    </AppShell>
   );
 }

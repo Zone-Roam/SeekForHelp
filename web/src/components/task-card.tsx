@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { MapPin, Camera, ClipboardList, CheckCircle2, Timer } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Task } from "@/types";
@@ -29,6 +30,12 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ task, onAccept }: TaskCardProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const config = taskTypeConfig[task.type];
   const Icon = config.icon;
   const canAccept = task.status === "pending" && onAccept;
@@ -37,7 +44,7 @@ export function TaskCard({ task, onAccept }: TaskCardProps) {
     : null;
 
   // Calculate remaining time percentage for urgency indicator
-  const now = Date.now();
+  const now = mounted ? Date.now() : task.createdAt.getTime();
   const total = task.expiresAt.getTime() - task.createdAt.getTime();
   const remaining = Math.max(0, task.expiresAt.getTime() - now);
   const remainingPct = Math.min(100, (remaining / total) * 100);

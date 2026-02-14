@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowLeft, FileText, Shield, HelpCircle, Settings, ChevronRight, Star, Award } from "lucide-react";
+import { FileText, Shield, HelpCircle, Settings, ChevronRight, Star, Award } from "lucide-react";
 import Link from "next/link";
+import { AppShell } from "@/components/app-shell";
 import { cn } from "@/lib/utils";
 
 const menuSections = [
@@ -36,13 +37,10 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="mobile-container min-h-dvh bg-background">
+    <AppShell>
       {/* Header */}
       <header className="sticky top-0 z-header bg-white/80 backdrop-blur-lg border-b border-black/[0.04]">
-        <div className="flex items-center gap-3 px-5 h-14">
-          <Link href="/" className="flex-shrink-0" aria-label="返回">
-            <ArrowLeft className="size-5 text-gray-600" aria-hidden="true" />
-          </Link>
+        <div className="px-5 h-14 flex items-center">
           <h1 className="text-lg font-semibold">我的</h1>
         </div>
       </header>
@@ -116,6 +114,6 @@ export default function ProfilePage() {
         {/* Version */}
         <p className="text-center text-xs text-gray-300 pb-4">SeekForHelp v0.1.0</p>
       </main>
-    </div>
+    </AppShell>
   );
 }
